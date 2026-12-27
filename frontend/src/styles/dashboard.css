@@ -1,0 +1,317 @@
+.overview {
+  container-type: inline-size;
+  --blue: #255bb6;
+  --green: #087158;
+}
+[data-theme="dark"] .overview {
+  --brand: #699dff;
+  --blue: #94baff;
+  --green: #74dfb5;
+}
+.studio main:has(.overview) {
+  padding-block: clamp(22px, 3vw, 42px);
+}
+.overview header,
+.overview .recently header a,
+.overview .change {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.overview h1 {
+  font-size: clamp(26px, 4cqw, 38px);
+  margin: 0;
+}
+.overview h2 {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0 18px;
+}
+.overview .tile {
+  padding: 23px 26px;
+  border-radius: 29px;
+}
+.overview .featured {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--brand) 8%, var(--surface)),
+    var(--surface) 67%
+  );
+}
+.overview .featured header {
+  width: 100%;
+}
+.overview .change {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--green);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  padding: 5px 10px;
+  border-radius: 18px;
+  gap: 5px;
+}
+.overview .lower {
+  color: var(--danger);
+}
+.overview .change svg {
+  width: 16px;
+}
+.overview .score-gauge {
+  width: min(100%, 290px);
+  margin: 6px auto;
+}
+.overview .score-gauge svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.overview .featured strong {
+  font-size: 19px;
+  text-align: center;
+}
+.overview .featured .ctl {
+  margin-top: 12px;
+  width: 100%;
+  background: color-mix(in srgb, var(--brand) 11%, var(--surface));
+  border: 0;
+  color: var(--blue);
+}
+.overview .featured .ctl:hover {
+  background: color-mix(in srgb, var(--brand) 20%, var(--surface));
+}
+.overview .history {
+  grid-column: span 2;
+  min-height: 232px;
+}
+.plot {
+  height: 130px;
+  margin: 30px 30px 32px 47px;
+  position: relative;
+}
+.plot svg,
+.plot .guide,
+.plot .point {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plot .guide {
+  height: 0;
+  border-top: 1px dashed var(--border);
+}
+.plot .guide span,
+.overview .point small {
+  position: absolute;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.plot .guide span {
+  right: calc(100% + 18px);
+  transform: translateY(-50%);
+}
+.plot .point {
+  width: 0;
+}
+.overview .point small {
+  top: calc(100% + 10px);
+  transform: translateX(-50%);
+}
+.plot .point a {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  transform: translate(-50%, -50%);
+}
+.plot .point b {
+  position: absolute;
+  bottom: calc(50% + 10px);
+  font-size: 16px;
+}
+.plot .point i {
+  background: var(--surface);
+  border: 3px solid var(--brand);
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+.plot .point:last-child i,
+.plot .point a:hover i {
+  background: var(--brand);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+.plot .point span {
+  display: none;
+  position: absolute;
+  bottom: 80%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  width: max-content;
+  max-width: 170px;
+}
+.plot .point:nth-child(5) span {
+  left: 0;
+}
+.plot .point:last-child span {
+  right: 0;
+}
+.plot .point:has(a:is(:hover, :focus-visible)) {
+  z-index: 2;
+}
+.plot .point a:is(:hover, :focus-visible) span {
+  display: block;
+}
+.overview .stat {
+  color: var(--muted);
+  display: block;
+  align-content: center;
+  font-size: 15px;
+}
+.overview .stat small {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+.overview .stat strong {
+  color: var(--ink);
+  font-size: 36px;
+  letter-spacing: -0.045em;
+}
+.overview .recently {
+  padding-block: 20px 8px;
+}
+.overview .recently header {
+  margin-bottom: 14px;
+}
+.recently header a {
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 15px;
+}
+.recent-file {
+  display: grid;
+  grid-template-columns: auto 1.4fr 1fr 0.75fr auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+}
+.recent-file svg {
+  color: var(--muted);
+}
+.recent-file svg:first-child,
+.recent-file:hover b {
+  color: var(--blue);
+}
+.recent-file em {
+  font-size: 14px;
+  font-style: normal;
+  color: var(--muted);
+  font-weight: 500;
+  margin-left: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plot svg {
+    animation: plot-in 0.95s cubic-bezier(0.18, 0.8, 0.22, 1);
+  }
+  @keyframes plot-in {
+    from {
+      clip-path: inset(-5px 100% -5px 0);
+    }
+    to {
+      clip-path: inset(-5px);
+    }
+  }
+}
+@container (max-width:775px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0 14px;
+  }
+  .overview .featured {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .overview .score-gauge {
+    max-width: 235px;
+  }
+  .overview .history {
+    grid-row: 3;
+  }
+  .overview .tile {
+    padding: 18px;
+  }
+  .recent-file {
+    grid-template-columns: auto 1fr auto auto;
+    gap: 4px 10px;
+  }
+  .recent-file small:first-of-type {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .recent-file small:last-of-type {
+    display: none;
+  }
+  .recent-file strong,
+  .recent-file svg {
+    grid-row: span 2;
+  }
+  .overview .recently {
+    padding-bottom: 4px;
+  }
+}
+@container (max-width:480px) {
+  .overview header .primary {
+    font-size: 14px;
+    padding: 10px 12px;
+    gap: 5px;
+  }
+  .overview .stat {
+    padding: 16px 12px;
+    font-size: 13px;
+  }
+  .overview .stat small {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .overview .stat strong {
+    font-size: 30px;
+  }
+  .overview .point small,
+  .plot .guide span,
+  .overview .recent-file small {
+    font-size: 12px;
+  }
+  .plot {
+    margin-inline: 42px 24px;
+  }
+  .plot .guide span {
+    right: calc(100% + 14px);
+  }
+  .plot:has(.point:nth-child(8)) .point:not(:nth-child(5), :last-child) small {
+    display: none;
+  }
+  .overview h2 {
+    font-size: 17px;
+  }
+}

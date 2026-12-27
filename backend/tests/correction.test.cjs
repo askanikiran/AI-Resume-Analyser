@@ -1,0 +1,32 @@
+const test=require("node:test"),assert=require("node:assert/strict");
+process.env.JWT_SECRET="x".repeat(64);
+process.env.CLIENT_URL="http://localhost:5173";
+process.env.AI_PROVIDER="gemini"; process.env.AI_PROVIDER_ENABLED="true"; process.env.GEMINI_API_KEY="dummy";
+test("owner-scoped correction and retired coaching endpoint",async t=>{
+ const express=require("express"),app=express();
+ let owner="a";
+ require("../dist/middleware/auth").requireAuth=(req,res,next)=>{res.locals.user={_id:owner};next()};
+ const doc={jobDescription:"React",save:async()=>{}};
+ require("../dist/models/Analysis").default.findOne=q=>({select:async()=>q.userId==="a"?doc:null});
+ const original=global.fetch;
+ let sent="";
+ t.mock.method(global,"fetch",async(url,options)=>{
+   if(!url.startsWith("https://generativelanguage.googleapis.com"))return original(url,options);
+   sent=options.body;
+   return Response.json({candidates:[{content:{parts:[{text:JSON.stringify({tips:["Add detail"]})}]}}]});
+ });
+ app.use(express.json(),require("../dist/routes/analyses").default);
+ app.use((err,req,res,next)=>res.sendStatus(err.statusCode||500));
+ const server=app.listen(0,"127.0.0.1");
+ t.after(()=>server.close());await require("events").once(server,"listening");
+ const url="http://127.0.0.1:"+server.address().port;
+ const path="/"+ "a".repeat(24)+"/correction";
+ const text="Built a dashboard with React.";
+ const call=(method,route=path)=>fetch(url+route,{method,headers:{Origin:process.env.CLIENT_URL,"Content-Type":"application/json"},body:method==="POST"?JSON.stringify({text,job:"React"}):undefined});
+ assert.equal((await call("POST")).status,200);
+ assert.equal((await (await call("GET")).json()).text,text);
+ owner="b";assert.equal((await call("DELETE")).status,404);
+ owner="a";assert.equal((await call("DELETE")).status,204);
+ assert.equal((await call("GET")).status,404);
+ assert.equal((await call("POST","/suggestions")).status,404);assert.equal(sent,"");
+});

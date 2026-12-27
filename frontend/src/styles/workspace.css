@@ -1,0 +1,72 @@
+.workspace { min-height: 100vh; background: var(--bg); color: var(--text); }
+.workspace-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--border); background: var(--surface); }
+.workspace-back { display: inline-flex; align-items: center; gap: .5rem; color: var(--text-secondary); text-decoration: none; font-size: .9rem; }
+.workspace-back:hover { color: var(--brand); }
+.workspace-brand { font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; }
+.workspace-brand span { color: var(--brand); }
+.workspace-shell { max-width: 1200px; margin: 0 auto; padding: clamp(1.25rem, 4vw, 3.5rem) 1.25rem 5rem; }
+.workspace-intro { margin-bottom: 1.25rem; }
+.workspace-intro h1 { margin: .5rem 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.1; }
+.workspace-intro p { color: var(--text-secondary); max-width: 45rem; line-height: 1.6; }
+.workspace-kicker, .workspace-step { color: var(--brand); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.workspace-preview-note { padding: .85rem 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-tinted); color: var(--text-secondary); font-size: .88rem; line-height: 1.5; margin: 0 0 1.5rem; }
+.workspace-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.workspace-results { display: grid; gap: 1.25rem; }
+.workspace-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: clamp(1.25rem, 2.5vw, 2rem); box-shadow: 0 12px 32px rgba(25, 45, 80, .05); }
+.workspace-card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+.workspace-card-heading h2 { margin: .4rem 0 0; font-size: 1.25rem; letter-spacing: -.025em; }
+.workspace-dropzone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 180px; padding: 1.5rem; border: 1.5px dashed var(--brand); border-radius: 14px; background: var(--surface-tinted); text-align: center; cursor: pointer; }
+.workspace-dropzone svg, .workspace-dropzone strong span { color: var(--brand); }
+.workspace-dropzone small, .workspace-field-hint { color: var(--text-secondary); font-size: .8rem; line-height: 1.5; }
+.workspace-dropzone.is-dragging, .workspace-dropzone:focus-within { outline: 2px solid var(--brand); outline-offset: 3px; }
+.workspace-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.workspace-file-chip { display: flex; align-items: center; gap: .6rem; margin-top: 1rem; padding: .7rem .8rem; border: 1px solid var(--border); border-radius: 10px; overflow-wrap: anywhere; }
+.workspace-file-chip span { flex: 1; }
+.workspace-file-chip button { border: 0; background: transparent; color: var(--text-secondary); cursor: pointer; }
+.workspace-field-label { display: block; margin-top: 1.5rem; font-weight: 700; }
+.workspace-field-label span { color: var(--text-secondary); font-size: .8rem; font-weight: 400; margin-left: .4rem; }
+.workspace-field-hint { margin: .35rem 0 .7rem; }
+.workspace textarea { display: block; box-sizing: border-box; width: 100%; resize: vertical; padding: .85rem; border: 1px solid var(--input-border); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; line-height: 1.5; }
+.workspace textarea:focus-visible, .workspace button:focus-visible, .workspace a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.workspace-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
+.workspace-actions button { border: 0; border-radius: 10px; background: var(--brand); color: white; font: inherit; font-weight: 700; padding: .8rem 1.2rem; cursor: pointer; }
+.workspace-actions button:hover { background: var(--brand-hover); }
+.workspace-actions span, .workspace-notice { color: var(--text-secondary); font-size: .8rem; }
+.workspace-notice { line-height: 1.5; margin: 1rem 0 0; }
+.workspace-badge { border-radius: 99px; padding: .35rem .6rem; background: var(--surface-tinted); color: var(--text-secondary); font-size: .7rem; font-weight: 700; white-space: nowrap; }
+.workspace-score-empty { display: flex; align-items: center; gap: 1.25rem; padding: 1.2rem 0; }
+.workspace-score-ring { width: 106px; height: 106px; flex: 0 0 106px; border: 8px solid var(--border); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.workspace-score-ring strong { font-size: 2rem; line-height: 1; }
+.workspace-score-ring span { font-size: .75rem; color: var(--text-secondary); }
+.workspace-score-empty h3 { font-size: 1rem; margin: 0 0 .5rem; }
+.workspace-score-empty p, .workspace-history-empty p { color: var(--text-secondary); font-size: .85rem; line-height: 1.55; margin: 0; }
+.workspace-insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: 1rem; }
+.workspace-insights div { display: flex; flex-direction: column; gap: .6rem; padding: .8rem; border-radius: 10px; background: var(--surface-tinted); }
+.workspace-insights span { color: var(--text-secondary); font-size: .72rem; }
+.workspace-history-empty { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem; border: 1px dashed var(--border); border-radius: 12px; }
+.workspace-history-empty svg { color: var(--brand); flex-shrink: 0; }
+.workspace-history-empty strong { display: block; margin-bottom: .25rem; font-size: .9rem; }
+@media (max-width: 800px) { .workspace-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .workspace-header { flex-wrap: wrap; } .workspace-brand { order: -1; width: 100%; } .workspace-score-empty { align-items: flex-start; flex-direction: column; } .workspace-insights { grid-template-columns: 1fr; } }
+.workspace-grid > .workspace-card input[type="file"] { display: block; max-width: 100%; margin-top: .6rem; color: var(--text); }
+.workspace-grid > .workspace-card h4 { margin: 1.25rem 0 .35rem; }
+.workspace-grid > .workspace-card ul { padding-left: 1.25rem; overflow-wrap: anywhere; }
+.workspace-shell > .workspace-card { margin-top: 1.25rem; }
+.workspace-shell > .workspace-card ul { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.workspace-shell > .workspace-card li button { width: 100%; text-align: left; padding: .75rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-tinted); color: var(--text); cursor: pointer; }
+.workspace-shell > .workspace-card li button[aria-pressed="true"] { border-color: var(--brand); }
+
+.personal-dashboard { margin-bottom: 2rem; }
+.personal-dashboard h1 { font-size: clamp(2rem,4vw,3rem); letter-spacing: -.045em; margin: .5rem 0; }
+.personal-dashboard p { color: var(--text-secondary); overflow-wrap: anywhere; }
+.personal-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; margin: 1.25rem 0; }
+.personal-stats h2,.personal-recent h2 { font-size: 1rem; margin: 0 0 .75rem; }
+.personal-stats strong { display: block; font-size: 2rem; margin-bottom: 1rem; }
+.personal-stats .score-gauge { width: min(100%, 240px); margin: auto; }
+.personal-stats .score-gauge svg { display: block; width: 100%; height: auto; }
+.personal-recent button { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; text-align: left; padding: .8rem; margin-top: .5rem; background: var(--surface-tinted); color: var(--text); border: 1px solid var(--border); border-radius: 12px; font: inherit; cursor: pointer; }
+.personal-recent button[aria-pressed=true] { border-color: var(--brand); }
+.personal-recent button span { min-width: 0; overflow-wrap: anywhere; }
+.personal-recent button small { display: block; color: var(--text-secondary); }
+.personal-recent button b { flex-shrink: 0; }
+@media(max-width:800px) { .personal-stats { grid-template-columns: 1fr; } }

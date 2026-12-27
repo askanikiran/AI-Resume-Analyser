@@ -1,0 +1,18 @@
+.report-score {
+  display: grid;
+  gap: .35rem;
+  margin: 1rem 0;
+  padding: 1.25rem;
+  background: var(--surface-tinted);
+  color: var(--text);
+  border-radius: var(--radius-input);
+  overflow-wrap: anywhere;
+}
+.report-score strong { font-size: clamp(3rem, 6vw, 4rem); line-height: 1.1; }
+.report-score small { font-size: 1.15rem; color: var(--text-secondary); }
+.report-row { margin: 1.25rem 0; }
+.report-row div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; }
+.report-row progress { display: block; width: 100%; height: .8rem; accent-color: var(--brand); margin: .3rem 0; }
+.report-row small { color: var(--text-secondary); font-size: .94rem; }
+.report-method summary { cursor: pointer; font-weight: 600; }
+.report-method p { margin: .6rem 0; }

@@ -1,0 +1,117 @@
+
+:root {
+  /* Brand */
+  --brand: #4476ce;
+  --brand-hover: #2e58a4;
+  --primary: #3565b8;
+  --ice-blue: #e8edf7;
+  --soft-blue: #becfed;
+
+  /* Light theme */
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-tinted: #e8edf7;
+
+  --text: #18181b;
+  --text-secondary: #525b69;
+  --icon-color: #525b69;
+
+  --border: #e6e9ef;
+  --input-border: #aeb9c9;
+
+  --danger: #a34b4b;
+  --danger-border: #e3caca;
+  --danger-bg: #f8eeee;
+
+  --skeleton-base: #e5eaf2;
+  --skeleton-wave: #f8faff;
+
+  /* Typography */
+  --font: "DM Sans Variable", sans-serif;
+
+  /* Corner curvature */
+  --radius-button: 19px;
+  --radius-input: 21px;
+  --radius-card: 24px;
+  --radius-modal: 28px;
+  --radius-dropdown: 16px;
+
+  /* Shadows */
+  --shadow-card:
+    5.74px 8.19px 32px -4px rgba(28, 43, 68, 0.12),
+    0 2px 5px rgba(28, 43, 68, 0.05);
+
+  --shadow-raised:
+    5.74px 12px 40px -4px rgba(28, 43, 68, 0.18);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --page-padding: 40px;
+  --card-padding: 24px;
+  --grid-gap: 24px;
+
+  /* Motion */
+  --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 230ms;
+  --duration-normal: 400ms;
+  --duration-slow: 550ms;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #101010;
+  --surface: #202020;
+  --surface-raised: #242424;
+  --surface-tinted: #29313e;
+
+  --text: #f5f5f5;
+  --text-secondary: #b0b0b0;
+  --icon-color: #b0b0b0;
+
+  --border: #303030;
+  --input-border: #626262;
+
+  --danger: #d99b9b;
+  --danger-border: #583939;
+  --danger-bg: #302424;
+
+  --skeleton-base: #272727;
+  --skeleton-wave: #414141;
+
+  --shadow-card:
+    0 16px 40px rgba(0, 0, 0, 0.7),
+    0 12px 28px rgba(68, 118, 206, 0.1);
+
+  --shadow-raised:
+    0 20px 48px rgba(0, 0, 0, 0.8),
+    0 16px 32px rgba(68, 118, 206, 0.12);
+
+  color-scheme: dark;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-padding: 24px;
+    --card-padding: 20px;
+    --grid-gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 16px;
+    --card-padding: 16px;
+    --grid-gap: 12px;
+  }
+}

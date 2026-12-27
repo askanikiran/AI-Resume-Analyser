@@ -1,0 +1,232 @@
+.studio main:has(.upload-page) {
+  padding-block: clamp(22px, 4vw, 56px);
+}
+.studio .upload-page {
+  container-type: inline-size;
+  --link: #255bb6;
+  --success: #13775c;
+}
+[data-theme="dark"] .upload-page {
+  --link: #96baff;
+  --success: #75d6b0;
+  --brand: #699dff;
+}
+.upload-page h1 {
+  font-size: clamp(29px, 5cqw, 38px);
+  margin: 0;
+}
+.upload-page > p {
+  color: var(--muted);
+  font-size: 17px;
+}
+.studio .upload-page .tile {
+  padding: clamp(16px, 4cqw, 30px);
+  border-radius: 30px;
+  margin-top: 25px;
+}
+.upload-row,
+.upload-page .sample-link,
+.upload-actions,
+.file-tools,
+.file-zone.chosen,
+.studio .upload-page .role-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.upload-row,
+.upload-actions {
+  justify-content: space-between;
+}
+.upload-row {
+  margin-bottom: 13px;
+}
+.upload-page .sample-link {
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 35px;
+}
+.upload-page .sample-link:hover {
+  text-decoration: underline;
+}
+.file-zone {
+  border-radius: 22px;
+  corner-shape: squircle;
+  background: color-mix(in srgb, var(--brand) 5%, var(--bg));
+  border: 1.5px dashed color-mix(in srgb, var(--brand) 50%, var(--input-border));
+  transition:
+    background 0.22s,
+    border-color 0.22s;
+}
+.file-zone .browse-zone {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: clamp(21px, 4vh, 36px) 10px;
+  color: var(--muted);
+}
+.browse-zone > * {
+  pointer-events: none;
+}
+.file-zone .browse-zone svg {
+  width: 38px;
+  height: 38px;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.browse-zone b {
+  font-size: 20px;
+  color: var(--ink);
+}
+.browse-zone strong {
+  color: var(--link);
+  font-weight: 600;
+}
+.file-zone.hovering,
+.file-zone:has(.browse-zone:hover) {
+  background: color-mix(in srgb, var(--brand) 13%, var(--bg));
+  border-color: var(--brand);
+}
+.file-zone.chosen {
+  padding: 22px 16px;
+  border-style: solid;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.file-info {
+  min-width: 0;
+  flex: 1 1 210px;
+}
+.file-info small {
+  margin-top: 4px;
+}
+.file-zone.chosen > svg {
+  color: var(--success);
+  width: 29px;
+  height: 29px;
+}
+.file-tools .ctl {
+  font-size: 14px;
+  padding: 10px 12px;
+  gap: 5px;
+}
+.file-tools .danger:hover {
+  background: color-mix(in srgb, var(--danger) 16%, var(--surface));
+}
+.role-label span {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.role-label svg {
+  color: var(--muted);
+}
+.studio .upload-page textarea {
+  font-size: 16px;
+  padding: 16px;
+  line-height: 1.5;
+  border-radius: 21px;
+  corner-shape: squircle;
+}
+.upload-page textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.9;
+}
+.upload-actions {
+  margin-top: 23px;
+  align-items: flex-start;
+}
+.analysis-notice {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.analysis-notice b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.analysis-notice b svg {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+}
+.analysis-notice p {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  font-size: 13px;
+  color: var(--muted);
+}
+.analysis-notice a, .rescore-notice a {
+  color: var(--link, var(--brand));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.upload-actions .primary {
+  min-height: 48px;
+  min-width: 210px;
+  flex: none;
+}
+.studio .upload-actions .primary:disabled {
+  opacity: 1;
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  color: var(--muted);
+  cursor: not-allowed;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .file-zone.hovering .browse-zone svg {
+    animation: upload-float 0.7s ease-in-out infinite alternate;
+  }
+  .file-zone.chosen {
+    animation: file-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes upload-float {
+    to {
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes file-in {
+    from {
+      opacity: 0;
+      transform: translateX(-9px);
+    }
+  }
+}
+@container (max-width:570px) {
+  .upload-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 15px;
+    gap: 16px;
+  }
+  .file-zone.chosen {
+    padding: 15px 12px;
+    gap: 10px;
+  }
+  .file-info {
+    flex-basis: 65%;
+  }
+  .file-tools {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .file-tools .ctl {
+    padding: 9px;
+    font-size: 13px;
+  }
+  .browse-zone span,
+  .upload-page .sample-link {
+    font-size: 14px;
+  }
+  .file-zone .browse-zone b {
+    font-size: 18px;
+  }
+}

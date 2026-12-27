@@ -1,0 +1,213 @@
+.report-list {
+  container-type: inline-size;
+  --link: #265ab4;
+}
+[data-theme="dark"] .report-list {
+  --link: #92baff;
+}
+.studio main:has(.report-list) {
+  padding-block: clamp(22px, 3vw, 42px);
+}
+.report-list header,
+.report-filters,
+.report-item,
+.report-title,
+.report-options :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.report-list header {
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+.report-list h1 {
+  margin: 0;
+  font-size: clamp(26px, 4cqw, 38px);
+}
+.report-list .tile {
+  padding: clamp(14px, 3cqw, 28px);
+  border-radius: 28px;
+}
+.report-filters {
+  margin-bottom: 24px;
+}
+.report-filters label {
+  position: relative;
+  color: var(--muted);
+}
+.report-filters label:first-child {
+  flex: 1;
+}
+.report-filters svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 15px;
+  pointer-events: none;
+}
+.studio .report-list .report-filters :is(input, select) {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 0 15px 0 44px;
+  height: 48px;
+  margin: 0;
+  border-radius: 16px;
+  corner-shape: squircle;
+}
+.studio .report-filters select {
+  cursor: pointer;
+  min-width: 190px;
+}
+.report-filters input::placeholder {
+  color: var(--muted);
+}
+.report-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(200px, 1fr) 0.55fr 94px;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+div.report-cols {
+  margin-right: 54px;
+  padding-bottom: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.report-cols > :last-child {
+  text-align: right;
+}
+.report-item {
+  border-top: 1px solid var(--border);
+}
+a.report-cols {
+  padding: 22px 0;
+  min-height: 81px;
+}
+.report-title svg {
+  color: var(--link);
+}
+.report-title b {
+  font-size: 17px;
+}
+.report-item a:hover b {
+  color: var(--link);
+}
+.report-item strong {
+  font-size: 19px;
+}
+.report-item strong span {
+  font-weight: 450;
+  color: var(--muted);
+  font-size: 14px;
+  margin-left: 3px;
+}
+.report-options {
+  position: relative;
+}
+.report-options > button {
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--muted);
+}
+.report-options :is(button, a):hover,
+.report-options button[aria-expanded="true"] {
+  background: var(--surface-tinted);
+  color: var(--ink);
+}
+.report-options > div {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  z-index: 3;
+  min-width: 188px;
+  background: var(--surface-raised);
+  padding: 6px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-raised);
+  border-radius: 18px;
+}
+.report-options > div.up {
+  top: auto;
+  bottom: 46px;
+}
+.report-options > div :is(button, a) {
+  padding: 12px;
+  width: 100%;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.report-options > div button:last-child {
+  color: var(--danger);
+}
+.report-list footer {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.report-list form label {
+  display: block;
+  text-align: left;
+  margin-top: 16px;
+}
+@container (max-width:735px) {
+  div.report-cols {
+    display: none;
+  }
+  a.report-cols {
+    grid-template-columns: 1fr auto;
+    gap: 4px 6px;
+    padding: 16px 0;
+  }
+  .report-item strong {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .report-title {
+    gap: 6px;
+  }
+  .report-item {
+    gap: 2px;
+  }
+  .report-item small {
+    font-size: 13px;
+  }
+  .report-item .report-cols > small:nth-child(3) {
+    display: none;
+  }
+  .report-item .report-cols > small {
+    grid-column: 1;
+  }
+}
+@container (max-width:515px) {
+  .report-list header .primary {
+    font-size: 14px;
+    padding: 10px;
+    gap: 5px;
+  }
+  .report-filters {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 16px;
+  }
+  .report-item strong span {
+    display: none;
+  }
+  .report-item strong {
+    font-size: 17px;
+  }
+  .report-title b {
+    font-size: 16px;
+  }
+  .report-item .report-options > button {
+    width: 36px;
+  }
+}
+@container(max-width:515px){.report-item{gap:10px}.report-options>button{min-height:44px}}

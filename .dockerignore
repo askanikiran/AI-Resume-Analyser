@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/.npmrc
+**/.git
+**/__pycache__
+**/.venv
+**/*.tsbuildinfo
+**/*.log
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.zip
+previews/
+.git/
